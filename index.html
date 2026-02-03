@@ -4,212 +4,439 @@
   <meta charset="UTF-8" />
   <title>CodeQuest – Learn to Code Playfully</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- Styles -->
-  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Blue / white theme in-page so index.html is self-contained -->
+  <style>
+    :root {
+      --primary: #1e88e5;
+      --primary-dark: #0d47a1;
+      --accent: #42a5f5;
+      --bg: #f5f7fb;
+      --text: #0d1b2a;
+      --light: #ffffff;
+      --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.15);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body.page { min-height: 100vh; display: flex; flex-direction: column; }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 28px;
+      background: #061225;
+      color: #e3f2fd;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #42a5f5, #1e88e5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-name { font-weight: 700; letter-spacing: 0.03em; }
+    .brand-sub { font-size: 12px; opacity: 0.7; }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .nav-links button {
+      border: none;
+      background: transparent;
+      color: #e3f2fd;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .nav-links button:hover {
+      background: rgba(144, 202, 249, 0.26);
+      transform: translateY(-1px);
+    }
+
+    .nav-links button.active {
+      background: #ffffff;
+      color: #061225;
+    }
+
+    .nav-user {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .auth-status {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(144, 202, 249, 0.7);
+      font-size: 11px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(66, 165, 245, 0.6);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #e3f2fd;
+      border: 1px solid rgba(144, 202, 249, 0.6);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(6, 18, 37, 0.85);
+    }
+
+    /* Home hero: big business laptop wallpaper background */
+    .hero {
+      flex: 1;
+      min-height: calc(100vh - 70px);
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 32px 18px 26px;
+      position: relative;
+      overflow: hidden;
+      color: #ffffff;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(3, 4, 94, 0.7), rgba(2, 0, 36, 0.8)),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80")
+          center/cover no-repeat;
+      filter: brightness(0.92);
+      z-index: -1;
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 30px;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(32px, 4vw, 42px);
+      margin: 0 0 12px;
+    }
+
+    .hero-copy h1 span {
+      color: #bbdefb;
+    }
+
+    .hero-copy p {
+      margin: 0 0 18px;
+      font-size: 15px;
+      max-width: 480px;
+      color: #e3f2fd;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge {
+      font-size: 11px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(13, 71, 161, 0.9);
+      border: 1px solid rgba(144, 202, 249, 0.5);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .hero-note {
+      font-size: 12px;
+      opacity: 0.78;
+    }
+
+    .section {
+      margin-top: 28px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-soft);
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .hero-laptop {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-laptop img {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 26px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+    }
+
+    footer {
+      text-align: center;
+      padding: 14px;
+      font-size: 12px;
+      color: #cfd8dc;
+      background: #020617;
+    }
+
+    @media (max-width: 880px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .navbar {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: center;
+      }
+      .nav-user {
+        width: 100%;
+        justify-content: center;
+      }
+      .hero {
+        padding-inline: 14px;
+      }
+    }
+  </style>
 </head>
 <body class="page">
-  <!-- Navbar -->
+  <!-- NAVBAR -->
   <header class="navbar">
     <div class="nav-left">
       <div class="logo">CQ</div>
       <div>
         <div class="brand-name">CodeQuest</div>
-        <div class="brand-sub">Interactive Coding Journeys</div>
+        <div class="brand-sub">Grasshopper‑style Coding</div>
       </div>
     </div>
 
     <nav class="nav-links">
-      <a href="index.html" class="active">Home</a>
-      <a href="learn.html">Learn</a>
-      <a href="history.html">History</a>
-      <a href="feed.html">Feed</a>
+      <!-- Home stays in same tab, others open NEW tabs -->
+      <button class="active" type="button" id="nav-home">Home</button>
+      <button type="button" id="nav-learn">Learn</button>
+      <button type="button" id="nav-history">History</button>
+      <button type="button" id="nav-feed">Feed</button>
     </nav>
 
     <div class="nav-user">
       <span id="nav-username">Guest</span>
       <span class="auth-status" id="auth-status">Not signed in</span>
-      <button class="btn btn-ghost" id="btn-open-auth">Sign up / Log in</button>
+      <button class="btn-ghost" id="btn-auth">Sign up / Log in</button>
     </div>
   </header>
 
-  <!-- Hero section with full-screen laptop/business visual -->
+  <!-- HOME HERO WITH BUSINESS WALLPAPER -->
   <main class="hero">
+    <div class="hero-bg"></div>
+
     <div class="hero-inner">
-      <!-- Left: copy -->
-      <div class="hero-copy">
+      <section class="hero-copy">
         <h1>
-          Turn your ideas into live code with <span>CodeQuest</span>.
+          Learn to code like a business pro with <span>CodeQuest</span>.
         </h1>
         <p>
-          Learn JavaScript step by step in a playful, mobile‑ready workspace.
-          Solve bite‑size challenges, unlock badges, and watch your skills grow one level at a time.
+          This Grasshopper‑style platform turns coding into an interactive game:
+          complete small challenges, explore real‑world examples, and unlock rewards
+          – all on top‑class business laptop wallpapers.
         </p>
 
         <div class="hero-badges">
           <span class="hero-badge">Beginner‑friendly lessons</span>
-          <span class="hero-badge">Interactive code editor</span>
+          <span class="hero-badge">Real business screenshots</span>
           <span class="hero-badge">Progress & rewards</span>
         </div>
 
         <div class="hero-actions">
           <button class="btn btn-primary" id="btn-start-learning">
-            Start learning now
+            Start learning (opens Learn in new tab)
           </button>
-          <button class="btn btn-ghost" id="btn-browse-lessons">
-            Browse lessons
+          <button class="btn btn-ghost" id="btn-open-feed">
+            See reviews (opens Feed)
           </button>
           <span class="hero-note">
-            No installs, no setup — just your browser.
+            Learn, History, and Feed each open in a new tab with articles, images and information.
           </span>
         </div>
 
         <section class="section">
-          <h2 class="section-title">Why CodeQuest?</h2>
+          <h2 class="section-title">What each tab will show</h2>
           <div class="card-grid">
             <article class="card">
-              <h3>Playful challenges</h3>
+              <h3>Learn tab – articles & lessons</h3>
               <p>
-                Work through tiny interactive puzzles that teach you core coding concepts like variables, functions and loops.
+                When you press <strong>Learn</strong>, a new tab opens with a full homepage:
+                many readable articles about coding, several business‑themed laptop images,
+                and lesson previews that unlock when you join.
               </p>
             </article>
             <article class="card">
-              <h3>Real code editor</h3>
+              <h3>History tab – recent searches</h3>
               <p>
-                Type real JavaScript in a built‑in editor, run it instantly, and see live output without leaving the browser.
+                In <strong>History</strong>, you’ll see sample “recent searches” you made while
+                learning, like “variables”, “loops”, and “debugging”, wrapped inside a clean,
+                business background layout.
               </p>
             </article>
             <article class="card">
-              <h3>Levels & badges</h3>
+              <h3>Feed tab – reviews & quality</h3>
               <p>
-                Earn XP, unlock badges for streaks and completed lessons, and track your journey from absolute beginner upwards.
+                In <strong>Feed</strong>, different contacts talk about the quality of the
+                platform, leave 5‑star reviews, and comment on your progress – all next to
+                professional team and workspace images.
               </p>
             </article>
           </div>
         </section>
-      </div>
+      </section>
 
-      <!-- Right: laptop/business “hero” visual (pure HTML/CSS) -->
-      <div class="hero-laptop" aria-hidden="true">
-        <div class="laptop-frame">
-          <div class="laptop-screen">
-            <div class="laptop-bar">
-              <div class="laptop-dot red"></div>
-              <div class="laptop-dot yellow"></div>
-              <div class="laptop-dot green"></div>
-              <div class="laptop-title">codequest.js – live preview ▴</div>
-            </div>
-            <div class="laptop-editor">
-              <div class="laptop-code">
-                <div class="tag">Junior Dev · Dashboard</div>
-                <div class="laptop-code-line">
-                  <span>01</span> <code>const learner = "You";</code>
-                </div>
-                <div class="laptop-code-line">
-                  <span>02</span> <code>let level = 1;</code>
-                </div>
-                <div class="laptop-code-line">
-                  <span>03</span> <code>function completeLesson() {</code>
-                </div>
-                <div class="laptop-code-line">
-                  <span>04</span> <code>&nbsp;&nbsp;level++;</code>
-                </div>
-                <div class="laptop-code-line">
-                  <span>05</span> <code>&nbsp;&nbsp;unlockBadge("First Steps");</code>
-                </div>
-                <div class="laptop-code-line">
-                  <span>06</span> <code>}</code>
-                </div>
-                <div class="laptop-code-line">
-                  <span>07</span> <code>runChallenge(learner);</code>
-                </div>
-              </div>
-              <div class="laptop-preview">
-                <div class="tag">Live Preview</div>
-                <p><strong>Welcome back, learner!</strong></p>
-                <p>Current level: <strong>1</strong></p>
-                <p>Next step: Finish “Variables & Strings” to unlock your next badge.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <aside class="hero-laptop" aria-label="Business laptop wallpaper">
+        <!-- Big wallpaper image: replace URL if you want another business laptop scene -->
+        <img
+          src="https://images.unsplash.com/photo-1522202176988-66273c2fd11b?auto=format&fit=crop&w=1400&q=80"
+          alt="Business person working on laptop in modern office"
+        />
+      </aside>
     </div>
   </main>
 
-  <!-- Simple footer -->
-  <footer style="text-align:center; padding:16px; font-size:13px; color:#607d8b;">
-    © <span id="year"></span> CodeQuest · Learn to Code Playfully
+  <footer>
+    © <span id="footer-year"></span> CodeQuest · Blue & White Business Theme
   </footer>
 
-  <!-- Auth modal -->
-  <div class="auth-dialog-backdrop" id="auth-backdrop">
-    <div class="auth-dialog">
-      <h2 id="auth-title">Welcome to CodeQuest</h2>
-      <p id="auth-subtitle">
-        Create a free learner profile to save your progress, history and rewards.
-      </p>
-
-      <form id="auth-form">
-        <div class="auth-form-group">
-          <label for="auth-username">Username</label>
-          <input
-            type="text"
-            id="auth-username"
-            name="username"
-            placeholder="e.g. code_explorer"
-            required
-          />
-        </div>
-        <div class="auth-form-group">
-          <label for="auth-password">Password</label>
-          <input
-            type="password"
-            id="auth-password"
-            name="password"
-            placeholder="At least 6 characters"
-            minlength="6"
-            required
-          />
-        </div>
-        <div class="auth-form-row">
-          <button type="submit" class="btn btn-primary" id="auth-submit">
-            Sign up / Log in
-          </button>
-          <button type="button" class="btn btn-ghost" id="auth-cancel">
-            Cancel
-          </button>
-        </div>
-      </form>
-
-      <p class="auth-hint">
-        We keep everything in your browser using localStorage, so you can try the
-        experience without creating a real account.
-      </p>
-    </div>
-  </div>
-
-  <!-- Scripts -->
-  <script src="app.js"></script>
+  <!-- MINIMAL JS: OPEN OTHER PAGES IN NEW TABS WITH EXPLANATION -->
   <script>
-    // Home‑page specific wiring
-    document.getElementById("year").textContent = new Date().getFullYear();
+    // just for demo username text
+    const user = { username: "Guest" };
+    document.getElementById("nav-username").textContent = user.username;
+    document.getElementById("auth-status").textContent = "Demo mode";
 
-    const startBtn = document.getElementById("btn-start-learning");
-    const browseBtn = document.getElementById("btn-browse-lessons");
+    document.getElementById("footer-year").textContent = new Date().getFullYear();
 
-    startBtn.addEventListener("click", () => {
-      // If user is not logged in, open auth dialog first
-      if (!window.CodeQuest || !window.CodeQuest.currentUser()) {
-        window.CodeQuest.openAuthDialog(() => {
-          window.location.href = "learn.html";
-        });
-      } else {
-        window.location.href = "learn.html";
-      }
-    });
+    // Helper: open or focus a named tab (browser may block if not triggered by click)
+    function openLearnTab() {
+      // Here you will point to your real learn.html
+      window.open("learn.html", "_blank");
+    }
 
-    browseBtn.addEventListener("click", () => {
-      window.location.href = "learn.html";
+    function openHistoryTab() {
+      // Here you will point to your real history.html
+      window.open("history.html", "_blank");
+    }
+
+    function openFeedTab() {
+      // Here you will point to your real feed.html
+      window.open("feed.html", "_blank");
+    }
+
+    // Navbar buttons
+    document.getElementById("nav-learn").addEventListener("click", openLearnTab);
+    document.getElementById("nav-history").addEventListener("click", openHistoryTab);
+    document.getElementById("nav-feed").addEventListener("click", openFeedTab);
+
+    // Hero buttons
+    document.getElementById("btn-start-learning").addEventListener("click", openLearnTab);
+    document.getElementById("btn-open-feed").addEventListener("click", openFeedTab);
+
+    // Fake auth button (you can wire real localStorage later)
+    document.getElementById("btn-auth").addEventListener("click", () => {
+      alert(
+        "In the full version, this opens a sign‑up flow and then shows more detailed lessons, articles and reviews in each tab."
+      );
     });
   </script>
 </body>
